@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aiden Feng — Product QA & Web3 UX Testing (US iOS / Web)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      background-color: #090d16;
+      color: #e2e8f0;
+    }
+    code, .mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      backdrop-filter: blur(12px);
+    }
+    .glass-card:hover {
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#090d16]/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3 sm:px-6">
+      <a href="#top" class="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-white">
+        <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-sky-500/15 text-sky-400 ring-1 ring-sky-400/30">AF</span>
+        <span>Aiden <span class="text-slate-400 font-normal">| Product QA</span></span>
+      </a>
+
+      <nav class="hidden items-center gap-6 text-sm text-slate-300 md:flex">
+        <a href="#services" class="hover:text-white transition-colors" data-i18n="nav_services">Services & Pricing</a>
+        <a href="#samples" class="hover:text-white transition-colors" data-i18n="nav_samples">Work Samples</a>
+        <a href="#payout" class="hover:text-white transition-colors" data-i18n="nav_payout">USDT Payment</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="langToggle" type="button" class="rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 py-1.5 text-xs font-medium text-slate-200 hover:border-sky-500/50 hover:text-white transition-colors">
+          中文 / EN
+        </button>
+        <a href="https://t.me/aiden_web3qa" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-sky-500 px-3 py-1.5 text-xs font-semibold text-slate-950 hover:bg-sky-400 transition-colors" data-i18n="nav_cta">
+          DM on Telegram
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14 space-y-16">
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden rounded-2xl border border-slate-800 bg-gradient-to-br from-slate-900 via-[#0d1526] to-slate-950 p-6 sm:p-10">
+      <div class="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-sky-500/10 blur-3xl pointer-events-none"></div>
+      <div class="relative z-10 max-w-3xl space-y-5">
+        <div class="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300">
+          <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span data-i18n="hero_badge">Available for 24–48h QA Audits · Paid in USDT / USDC</span>
+        </div>
+
+        <h1 class="text-3xl font-bold tracking-tight text-white sm:text-4xl leading-tight" data-i18n="hero_title">
+          Real US-Device QA &amp; UX Audits for Early-Stage Web3 &amp; AI Apps
+        </h1>
+
+        <p class="text-base leading-relaxed text-slate-300 sm:text-lg" data-i18n="hero_desc">
+          I help indie makers and early teams catch onboarding blockers, mobile layout bugs, and localization friction on real US iOS &amp; Web environments before users churn.
+        </p>
+
+        <div class="flex flex-wrap gap-3 pt-1">
+          <a href="https://t.me/aiden_web3qa" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl bg-sky-500 px-4 py-2.5 text-sm font-semibold text-slate-950 hover:bg-sky-400 transition-colors">
+            <span data-i18n="btn_tg">Message on Telegram (@aiden_web3qa)</span>
+          </a>
+          <a href="https://x.com/aiden_web3qa" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-800/70 px-4 py-2.5 text-sm font-medium text-slate-200 hover:border-slate-500 hover:text-white transition-colors">
+            <span>X: @aiden_web3qa</span>
+          </a>
+          <button id="copyTgBtn" type="button" class="inline-flex items-center gap-2 rounded-xl border border-slate-700/80 bg-slate-900/70 px-4 py-2.5 text-sm font-medium text-slate-300 hover:border-sky-500/40 hover:text-white transition-colors" data-i18n="btn_copy_tg">
+            Copy TG Handle
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 pt-4 sm:grid-cols-4 border-t border-slate-800/80 text-xs">
+          <div>
+            <div class="text-slate-400" data-i18n="stat_env_label">Test Environment</div>
+            <div class="mt-0.5 font-semibold text-white" data-i18n="stat_env_val">US Apple ID / iOS &amp; Web</div>
+          </div>
+          <div>
+            <div class="text-slate-400" data-i18n="stat_turn_label">Turnaround</div>
+            <div class="mt-0.5 font-semibold text-white" data-i18n="stat_turn_val">24–48 Hours</div>
+          </div>
+          <div>
+            <div class="text-slate-400" data-i18n="stat_lang_label">Report Language</div>
+            <div class="mt-0.5 font-semibold text-white" data-i18n="stat_lang_val">English &amp; 中文</div>
+          </div>
+          <div>
+            <div class="text-slate-400" data-i18n="stat_pay_label">Settlement</div>
+            <div class="mt-0.5 font-semibold text-white">USDT / USDC</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services & Transparent Pricing -->
+    <section id="services" class="space-y-6">
+      <div class="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h2 class="text-2xl font-bold text-white" data-i18n="sec_services_title">Services &amp; Transparent Pricing</h2>
+          <p class="text-sm text-slate-400" data-i18n="sec_services_sub">Flat-rate, one-off deliverables. No retainers or hidden fees.</p>
+        </div>
+      </div>
+
+      <div class="grid gap-5 md:grid-cols-2">
+        <!-- Tier 1 -->
+        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="rounded-lg bg-sky-500/10 px-2.5 py-1 text-xs font-medium text-sky-300 ring-1 ring-sky-500/20" data-i18n="tier1_tag">Most Popular</span>
+              <span class="text-xl font-bold text-white">15–20 USDT</span>
+            </div>
+            <h3 class="text-lg font-semibold text-white" data-i18n="tier1_title">Quick QA Pass</h3>
+            <p class="text-sm text-slate-300" data-i18n="tier1_desc">Ideal right before or after a Product Hunt / X launch to catch obvious blockers and mobile UI breaks.</p>
+            <ul class="space-y-2 text-sm text-slate-300 pt-1">
+              <li class="flex items-start gap-2"><span class="text-sky-400">•</span><span data-i18n="tier1_b1">End-to-end onboarding &amp; core flow check on real US iOS/Web</span></li>
+              <li class="flex items-start gap-2"><span class="text-sky-400">•</span><span data-i18n="tier1_b2">Prioritized P0–P2 bug list with repro steps &amp; suggested fixes</span></li>
+              <li class="flex items-start gap-2"><span class="text-sky-400">•</span><span data-i18n="tier1_b3">Annotated screenshots &amp; screen recordings</span></li>
+            </ul>
+          </div>
+          <div class="pt-3 border-t border-slate-800/80 text-xs text-slate-400" data-i18n="tier_delivery">Delivery: Within 24h · First-time clients can preview 2 issues before full payment</div>
+        </div>
+
+        <!-- Tier 2 -->
+        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="rounded-lg bg-indigo-500/10 px-2.5 py-1 text-xs font-medium text-indigo-300 ring-1 ring-indigo-500/20" data-i18n="tier2_tag">Deep Dive</span>
+              <span class="text-xl font-bold text-white">30–50 USDT</span>
+            </div>
+            <h3 class="text-lg font-semibold text-white" data-i18n="tier2_title">Full QA Audit + Bilingual Guide</h3>
+            <p class="text-sm text-slate-300" data-i18n="tier2_desc">Complete multi-screen audit plus ready-to-publish user walkthroughs for overseas and Chinese users.</p>
+            <ul class="space-y-2 text-sm text-slate-300 pt-1">
+              <li class="flex items-start gap-2"><span class="text-indigo-400">•</span><span data-i18n="tier2_b1">Deep Web + iOS edge-case testing (forms, uploads, billing, mobile viewport)</span></li>
+              <li class="flex items-start gap-2"><span class="text-indigo-400">•</span><span data-i18n="tier2_b2">Full EN/CN QA report with actionable UI/UX fix recommendations</span></li>
+              <li class="flex items-start gap-2"><span class="text-indigo-400">•</span><span data-i18n="tier2_b3">1 clean bilingual quick-start guide / FAQ for your docs</span></li>
+            </ul>
+          </div>
+          <div class="pt-3 border-t border-slate-800/80 text-xs text-slate-400" data-i18n="tier2_delivery">Delivery: Within 48h · 30% deposit or sample preview for new clients</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Work Samples Section -->
+    <section id="samples" class="space-y-6">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h2 class="text-2xl font-bold text-white" data-i18n="sec_samples_title">Work Samples</h2>
+          <p class="text-sm text-slate-400" data-i18n="sec_samples_sub">Real audits on live products — showing exact repro steps, severity, and concrete fixes.</p>
+        </div>
+
+        <!-- Severity Filter -->
+        <div class="flex flex-wrap gap-2" id="severityFilters">
+          <button type="button" data-filter="all" class="filter-btn rounded-lg bg-sky-500/20 px-3 py-1.5 text-xs font-medium text-sky-300 ring-1 ring-sky-400/40" data-i18n="filter_all">All Findings (8)</button>
+          <button type="button" data-filter="P1" class="filter-btn rounded-lg bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-white" data-i18n="filter_p1">P1 Bugs (4)</button>
+          <button type="button" data-filter="P2" class="filter-btn rounded-lg bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-white" data-i18n="filter_p2">P2 Polish (4)</button>
+        </div>
+      </div>
+
+      <!-- Sample #1 Card -->
+      <article class="glass-card rounded-2xl overflow-hidden">
+        <div class="border-b border-slate-800/80 bg-slate-900/60 p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="rounded-md bg-emerald-500/15 px-2.5 py-0.5 text-xs font-medium text-emerald-300">Sample #1 · Dec 2026</span>
+            <span class="text-xs text-slate-400" data-i18n="s1_env">Windows 11 (Chrome) &amp; iPhone (iOS Safari, US) · Free Tier</span>
+          </div>
+          <h3 class="mt-2 text-xl font-bold text-white" data-i18n="s1_title">Flowershow — Web &amp; iOS Mobile QA Audit</h3>
+          <p class="mt-1 text-sm text-slate-300" data-i18n="s1_scope">Scope: End-to-end onboarding, site creation, Markdown import, dashboard settings &amp; live mobile/desktop rendering.</p>
+        </div>
+
+        <div id="findingsList" class="divide-y divide-slate-800/70 p-5 sm:p-6 space-y-5">
+          <!-- Populated dynamically by JS for clean EN/CN & filtering -->
+        </div>
+
+        <!-- Verified Working Footer -->
+        <div class="border-t border-slate-800/80 bg-emerald-950/20 px-5 py-4 sm:px-6">
+          <div class="flex items-start gap-2.5 text-sm">
+            <span class="mt-0.5 text-emerald-400 font-bold">✓</span>
+            <div>
+              <span class="font-semibold text-emerald-300" data-i18n="verified_label">Verified Working:</span>
+              <span class="text-slate-300" data-i18n="verified_text"> Drag-and-drop single .md publish, Chinese anchor links (ON THIS PAGE), mobile 4-column table containment, Analytics, Publish History, and Members views all functioned normally.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Payout & Collaboration Info -->
+    <section id="payout" class="glass-card rounded-2xl p-6 sm:p-8 space-y-4">
+      <h2 class="text-xl font-bold text-white" data-i18n="sec_pay_title">How Working Together Works</h2>
+      <div class="grid gap-4 sm:grid-cols-3 text-sm">
+        <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-4 space-y-1.5">
+          <div class="font-semibold text-sky-400" data-i18n="step1_title">1. Share Your Product Link</div>
+          <p class="text-slate-300 text-xs leading-relaxed" data-i18n="step1_desc">Send your website, TestFlight, or App Store link via Telegram or X DM, plus any specific flows you want checked.</p>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-4 space-y-1.5">
+          <div class="font-semibold text-sky-400" data-i18n="step2_title">2. 24h Real-Device Audit</div>
+          <p class="text-slate-300 text-xs leading-relaxed" data-i18n="step2_desc">I test on real US iOS/Web setups and send you a preview of the top 2 findings (or agree on a 30% deposit).</p>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-4 space-y-1.5">
+          <div class="font-semibold text-sky-400" data-i18n="step3_title">3. Low-Fee USDT Settlement</div>
+          <p class="text-slate-300 text-xs leading-relaxed" data-i18n="step3_desc">Pay via USDT/USDC (BEP20 / Arbitrum / Polygon), Binance Pay, or Bybit UID. Full report + clips delivered immediately.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-800/80 py-8 text-center text-xs text-slate-500">
+    <p>© 2026 Aiden Feng · Product QA &amp; UX Audits · <a href="https://t.me/aiden_web3qa" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white">Telegram</a> · <a href="https://x.com/aiden_web3qa" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white">X (@aiden_web3qa)</a></p>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden rounded-xl border border-sky-500/40 bg-slate-900 px-4 py-2.5 text-xs font-medium text-sky-200 shadow-lg"></div>
+
+  <script>
+    const findingsData = [
+      {
+        id: 'f1',
+        severity: 'P1',
+        badgeEn: 'P1 Intermittent',
+        badgeCn: 'P1 偶现',
+        badgeClass: 'bg-amber-500/15 text-amber-300 ring-amber-500/30',
+        titleEn: 'HTTP 500 Internal Server Error on /billing & /tokens First Navigation',
+        titleCn: '首次从菜单进入 /billing 与 /tokens 时偶现 HTTP 500 错误',
+        noteEn: 'Intermittent: triggered on first-time navigation to both pages, recovered after manual F5 reload, and did not recur on immediate retries (may relate to initial session hydration or network timing).',
+        noteCn: '偶现问题（小概率触发）：仅在首次通过头像菜单跳转上述两个页面时出现，手动按 F5 刷新后恢复正常，后续再次点击未复现（可能与首次会话加载或网络环境波动有关）。',
+        reproEn: 'Log in → Click top-right avatar menu → Click Billing or API Tokens → Crashed to 500 Internal Server Error.',
+        reproCn: '登录后点击右上角头像菜单 → 点击「账单」或「API 令牌」→ 首次客户端路由跳转时直接报 500 错误。',
+        fixEn: 'Add client-side route error boundaries with auto-retry/graceful fallback, and verify auth/session readiness before rendering /billing and /tokens.',
+        fixCn: '为 /billing 与 /tokens 增加前端路由错误边界与自动重试/兜底跳转，并在鉴权会话就绪后再渲染页面，避免直接暴露 500 报错页。'
+      },
+      {
+        id: 'f2',
+        severity: 'P1',
+        badgeEn: 'P1 Functional',
+        badgeCn: 'P1 功能缺陷',
+        badgeClass: 'bg-orange-500/15 text-orange-300 ring-orange-500/30',
+        titleEn: '"Import Files" Picker Mismatch & Silent Empty-Folder Failure',
+        titleCn: '「导入文件」选择器仅支持文件夹，且上传空文件夹无任何提示',
+        reproEn: 'Dragging a standalone .md file works, but clicking browse opens a folder-only OS picker hiding single .md files. Uploading a 0-file folder fails silently with no toast.',
+        reproCn: '直接拖拽单个 .md 文件可以发布，但点击浏览只弹出“选择文件夹”窗口导致单文件不可见；选中 0 个文件的空文件夹点上传后静默失败，无任何提示。',
+        fixEn: 'Separate "Select Files" and "Select Folder" actions (or allow single-file selection), and show a clear validation toast when 0 supported files are detected.',
+        fixCn: '拆分「选择文件」与「选择文件夹」入口（或支持单文件选择），并在检测到文件夹内无有效文件时弹出明确提示。'
+      },
+      {
+        id: 'f3',
+        severity: 'P1',
+        badgeEn: 'P1 Mobile UI',
+        badgeCn: 'P1 移动端排版',
+        badgeClass: 'bg-orange-500/15 text-orange-300 ring-orange-500/30',
+        titleEn: 'Floating "Built with Flowershow" Badge Obstructs Content on iOS',
+        titleCn: 'iPhone 端悬浮角标 Built with Flowershow 持续遮挡正文',
+        reproEn: 'On iPhone Safari, the fixed "Built with Flowershow" pill floats above the bottom address bar and continuously covers body text, table cells, and code blocks.',
+        reproCn: '在 iPhone Safari 浏览已发布站点时，右下角固定悬浮的标志浮在底部地址栏上方，滚动时会持续盖住正文文字、表格单元格和代码块。',
+        fixEn: 'Anchor the badge inside the static page footer on mobile viewports (< 768px) instead of position: fixed so it never overlaps content.',
+        fixCn: '在移动端视口（< 768px）下取消固定悬浮定位，将该标志移入页面底部静态页脚中，避免遮挡阅读区。'
+      },
+      {
+        id: 'f4',
+        severity: 'P1',
+        badgeEn: 'P1 Functional',
+        badgeCn: 'P1 功能缺陷',
+        badgeClass: 'bg-orange-500/15 text-orange-300 ring-orange-500/30',
+        titleEn: 'Top-Left Site Switcher Stuck on "Loading..." After Site Creation',
+        titleCn: '新建站点后，左上角站点切换器永久卡在 Loading...',
+        reproEn: 'Dashboard → + New Site → Create a new site → Land on /welcome. Top-left site switcher stays stuck on "Loading..." for >45s.',
+        reproCn: '控制台主页点击 + New Site → 创建新站点 → 进入 /welcome 欢迎页后，左上角下拉切换器持续显示 Loading... 超过 45 秒未加载出来。',
+        fixEn: 'Invalidate and refetch the site list cache immediately after site creation succeeds, and add a timeout fallback in the switcher.',
+        fixCn: '在创建站点接口返回成功后主动刷新站点列表缓存，并为切换器组件补充加载超时兜底机制。'
+      },
+      {
+        id: 'f5',
+        severity: 'P2',
+        badgeEn: 'P2 Content',
+        badgeCn: 'P2 内容渲染',
+        badgeClass: 'bg-sky-500/15 text-sky-300 ring-sky-500/30',
+        titleEn: 'Markdown # H1 Heading Silently Stripped When Frontmatter title Exists',
+        titleCn: '文档同时存在 Frontmatter title 时，正文一级标题 # H1 被静默隐藏',
+        reproEn: 'When a .md file contains both YAML title: and a body # H1, the body # H1 is silently removed on the published page with no notice.',
+        reproCn: '当 .md 文件同时包含 YAML title: 与正文 # H1 时，发布后的页面会无提示移除正文 # H1，新手容易误以为内容丢失。',
+        fixEn: 'Show a subtle preview notice in the dashboard or add a toggle ("Use frontmatter title as page H1").',
+        fixCn: '在后台预览区给出提示，或提供“是否保留正文 H1”的设置开关。'
+      },
+      {
+        id: 'f6',
+        severity: 'P2',
+        badgeEn: 'P2 UI Polish',
+        badgeCn: 'P2 视觉体验',
+        badgeClass: 'bg-sky-500/15 text-sky-300 ring-sky-500/30',
+        titleEn: 'Mismatched 6-Card Skeleton Loader on Settings, Billing & Tokens Pages',
+        titleCn: '切换设置、账单、令牌页面时骨架屏错配闪烁',
+        reproEn: 'Navigating to /settings, /billing, or /tokens flashes a 6-card grid skeleton before snapping to the actual form/list layout.',
+        reproCn: '打开设置、账单、令牌页面时，加载骨架屏错用了首页的 6 格卡片，加载完成瞬间跳变为表单布局。',
+        fixEn: 'Match skeleton placeholders to the actual settings/form layout to eliminate layout shift.',
+        fixCn: '为设置与表单页面匹配对应的骨架屏结构，消除视觉跳变。'
+      },
+      {
+        id: 'f7',
+        severity: 'P2',
+        badgeEn: 'P2 Onboarding',
+        badgeCn: 'P2 易用性',
+        badgeClass: 'bg-sky-500/15 text-sky-300 ring-sky-500/30',
+        titleEn: 'Navigation, Social Links & Redirects Require Hand-Typing Raw JSON',
+        titleCn: '导航、社交链接与重定向配置要求手写原始 JSON 数组',
+        reproEn: 'Settings for nav links, social links, footer, and redirects require raw JSON arrays—high friction for a "no coding required" tool.',
+        reproCn: '产品主打“无需代码”，但后台导航、社交链接、页脚和重定向均需在文本框手写原始 JSON 数组，非技术用户门槛偏高。',
+        fixEn: 'Provide simple key-value form rows (Label + URL) while keeping raw JSON under an "Advanced" toggle.',
+        fixCn: '提供可视化的表单行输入（名称 + 链接），把 JSON 保留在“高级模式”开关中。'
+      },
+      {
+        id: 'f8',
+        severity: 'P2',
+        badgeEn: 'P2 Readability',
+        badgeCn: 'P2 阅读细节',
+        badgeClass: 'bg-sky-500/15 text-sky-300 ring-sky-500/30',
+        titleEn: 'Mobile Header Icon, Code Block Copy Button & Windows CJK Font Fallback',
+        titleCn: '手机端顶栏图标、代码块复制按钮及 Windows 中文字体回退问题',
+        reproEn: 'Mobile header shows only a faint ">" icon; code blocks lack a Copy button and truncate abruptly on mobile; CJK body text falls back to thin system serif on Windows.',
+        reproCn: '手机顶栏只有一个孤立的 > 箭头；代码块缺少一键复制且手机端截断无滚动提示；Windows 下中文正文回退为细宋体，中英混排割裂。',
+        fixEn: 'Use a standard hamburger menu icon + site title, add a Copy button + scroll fade to code blocks, and include sans-serif CJK fonts (PingFang SC, Microsoft YaHei) in CSS.',
+        fixCn: '手机顶栏改用标准 ☰ 图标加站点标题；代码块补充复制按钮与横向滚动提示；字体栈中补充常见无衬线中文字体。'
+      }
+    ];
+
+    const i18n = {
+      en: {
+        nav_services: 'Services & Pricing',
+        nav_samples: 'Work Samples',
+        nav_payout: 'USDT Payment',
+        nav_cta: 'DM on Telegram',
+        hero_badge: 'Available for 24–48h QA Audits · Paid in USDT / USDC',
+        hero_title: 'Real US-Device QA & UX Audits for Early-Stage Web3 & AI Apps',
+        hero_desc: 'I help indie makers and early teams catch onboarding blockers, mobile layout bugs, and localization friction on real US iOS & Web environments before users churn.',
+        btn_tg: 'Message on Telegram (@aiden_web3qa)',
+        btn_copy_tg: 'Copy TG Handle',
+        stat_env_label: 'Test Environment',
+        stat_env_val: 'US Apple ID / iOS & Web',
+        stat_turn_label: 'Turnaround',
+        stat_turn_val: '24–48 Hours',
+        stat_lang_label: 'Report Language',
+        stat_lang_val: 'English & 中文',
+        stat_pay_label: 'Settlement',
+        sec_services_title: 'Services & Transparent Pricing',
+        sec_services_sub: 'Flat-rate, one-off deliverables. No retainers or hidden fees.',
+        tier1_tag: 'Most Popular',
+        tier1_title: 'Quick QA Pass',
+        tier1_desc: 'Ideal right before or after a Product Hunt / X launch to catch obvious blockers and mobile UI breaks.',
+        tier1_b1: 'End-to-end onboarding & core flow check on real US iOS/Web',
+        tier1_b2: 'Prioritized P0–P2 bug list with repro steps & suggested fixes',
+        tier1_b3: 'Annotated screenshots & screen recordings',
+        tier_delivery: 'Delivery: Within 24h · First-time clients can preview 2 issues before full payment',
+        tier2_tag: 'Deep Dive',
+        tier2_title: 'Full QA Audit + Bilingual Guide',
+        tier2_desc: 'Complete multi-screen audit plus ready-to-publish user walkthroughs for overseas and Chinese users.',
+        tier2_b1: 'Deep Web + iOS edge-case testing (forms, uploads, billing, mobile viewport)',
+        tier2_b2: 'Full EN/CN QA report with actionable UI/UX fix recommendations',
+        tier2_b3: '1 clean bilingual quick-start guide / FAQ for your docs',
+        tier2_delivery: 'Delivery: Within 48h · 30% deposit or sample preview for new clients',
+        sec_samples_title: 'Work Samples',
+        sec_samples_sub: 'Real audits on live products — showing exact repro steps, severity, and concrete fixes.',
+        filter_all: 'All Findings (8)',
+        filter_p1: 'P1 Bugs (4)',
+        filter_p2: 'P2 Polish (4)',
+        s1_env: 'Windows 11 (Chrome) & iPhone (iOS Safari, US) · Free Tier',
+        s1_title: 'Flowershow — Web & iOS Mobile QA Audit',
+        s1_scope: 'Scope: End-to-end onboarding, site creation, Markdown import, dashboard settings & live mobile/desktop rendering.',
+        verified_label: 'Verified Working:',
+        verified_text: ' Drag-and-drop single .md publish, Chinese anchor links (ON THIS PAGE), mobile 4-column table containment, Analytics, Publish History, and Members views all functioned normally.',
+        sec_pay_title: 'How Working Together Works',
+        step1_title: '1. Share Your Product Link',
+        step1_desc: 'Send your website, TestFlight, or App Store link via Telegram or X DM, plus any specific flows you want checked.',
+        step2_title: '2. 24h Real-Device Audit',
+        step2_desc: 'I test on real US iOS/Web setups and send you a preview of the top 2 findings (or agree on a 30% deposit).',
+        step3_title: '3. Low-Fee USDT Settlement',
+        step3_desc: 'Pay via USDT/USDC (BEP20 / Arbitrum / Polygon), Binance Pay, or Bybit UID. Full report + clips delivered immediately.'
+      },
+      cn: {
+        nav_services: '服务与报价',
+        nav_samples: '实测作品集',
+        nav_payout: 'USDT 结算',
+        nav_cta: 'Telegram 联系',
+        hero_badge: '24–48 小时交付 · 支持 USDT / USDC 结算',
+        hero_title: '出海 AI 与 Web3 产品美区真机 QA 走查与体验测试',
+        hero_desc: '专注帮独立开发者与早期团队在美区真实 iOS 与网页环境下排雷，提前发现影响注册转化、手机端排版和本地化体验的真实卡点。',
+        btn_tg: 'Telegram 私信 (@aiden_web3qa)',
+        btn_copy_tg: '复制 TG 用户名',
+        stat_env_label: '测试环境',
+        stat_env_val: '美区 Apple ID / iOS & Web',
+        stat_turn_label: '交付周期',
+        stat_turn_val: '24–48 小时',
+        stat_lang_label: '报告语言',
+        stat_lang_val: '中英双语可选',
+        stat_pay_label: '结算方式',
+        sec_services_title: '服务内容与透明报价',
+        sec_services_sub: '明码标价一次性交付，无长期绑定或隐性收费。',
+        tier1_tag: '最受欢迎',
+        tier1_title: '基础全流程走查（Quick QA Pass）',
+        tier1_desc: '适合产品刚上线 Product Hunt / X 前后快速排雷，抓出阻断转化与移动端破版问题。',
+        tier1_b1: '美区真机 iOS / 网页端全流程注册与核心功能走查',
+        tier1_b2: '按 P0–P2 分级的结构化问题清单（含复现步骤与改进方案）',
+        tier1_b3: '带红框标注的截图与问题录屏',
+        tier_delivery: '交付时间：24 小时内 · 首次合作支持先看前 2 条发现再付款',
+        tier2_tag: '深度体检',
+        tier2_title: '深度测试 + 双语新手指南',
+        tier2_desc: '覆盖全站边界场景与设置后台，并附带可直接放进帮助中心的中英双语教程。',
+        tier2_b1: 'Web + iOS 深度边界测试（表单、文件导入、账单跳转、手机视口）',
+        tier2_b2: '完整中英双语 QA 报告及可落地的 UI/UX 修复建议',
+        tier2_b3: '1 份排版干净的中英双语快速上手指南 / FAQ',
+        tier2_delivery: '交付时间：48 小时内 · 支持首单 30% 定金或试看前 2 条',
+        sec_samples_title: '实测作品样板',
+        sec_samples_sub: '真实线上产品实测记录——每条均附复现步骤、严重程度与可落地改进方案。',
+        filter_all: '全部发现 (8)',
+        filter_p1: 'P1 核心缺陷 (4)',
+        filter_p2: 'P2 细节优化 (4)',
+        s1_env: 'Windows 11 (Chrome) & iPhone (iOS Safari，美区) · 免费版',
+        s1_title: 'Flowershow — 网页端 & iOS 移动端体验测试报告',
+        s1_scope: '测试范围：新用户引导、新建站点、Markdown 导入、后台设置及 PC/手机端页面渲染。',
+        verified_label: '已验证通过项：',
+        verified_text: ' 单文件拖拽发布、中文目录锚点跳转（ON THIS PAGE）、手机端 4 列表格不撑破页面、数据统计、发布历史及成员管理页面均运行正常。',
+        sec_pay_title: '合作与收款流程',
+        step1_title: '1. 发送产品链接',
+        step1_desc: '通过 Telegram 或 X 私信发来网址、TestFlight 或 App Store 链接，以及重点想测的流程。',
+        step2_title: '2. 24 小时真机走查',
+        step2_desc: '在美区真实设备走查后，先发你前 2 条问题预览（或按 30% 定金启动）。',
+        step3_title: '3. 低费链 USDT 结算',
+        step3_desc: '支持 USDT/USDC（BEP20 / Arbitrum / Polygon）、币安 Pay 或 Bybit UID，确认后立刻发送完整报告与录屏。'
+      }
+    };
+
+    let currentLang = 'en';
+    let currentFilter = 'all';
+
+    function renderFindings() {
+      const container = document.getElementById('findingsList');
+      const filtered = findingsData.filter(item => currentFilter === 'all' || item.severity === currentFilter);
+
+      container.innerHTML = filtered.map((item, idx) => {
+        const badgeText = currentLang === 'en' ? item.badgeEn : item.badgeCn;
+        const title = currentLang === 'en' ? item.titleEn : item.titleCn;
+        const note = currentLang === 'en' ? item.noteEn : item.noteCn;
+        const repro = currentLang === 'en' ? item.reproEn : item.reproCn;
+        const fix = currentLang === 'en' ? item.fixEn : item.fixCn;
+
+        const labelNote = currentLang === 'en' ? 'Note:' : '复现概率说明：';
+        const labelRepro = currentLang === 'en' ? 'Actual Result:' : '复现与表现：';
+        const labelFix = currentLang === 'en' ? 'Suggested Fix:' : '改进方案：';
+
+        return `
+          <div class="${idx > 0 ? 'pt-5' : ''} space-y-2.5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="rounded-md px-2 py-0.5 text-xs font-semibold ring-1 ${item.badgeClass}">${badgeText}</span>
+              <h4 class="text-base font-semibold text-white">${title}</h4>
+            </div>
+            <div class="space-y-1.5 pl-1 text-sm text-slate-300 leading-relaxed">
+              ${note ? `<p><span class="font-medium text-amber-300">${labelNote}</span> ${note}</p>` : ''}
+              <p><span class="font-medium text-slate-200">${labelRepro}</span> ${repro}</p>
+              <p><span class="font-medium text-sky-300">${labelFix}</span> ${fix}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function applyLang() {
+      const dict = i18n[currentLang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      renderFindings();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    document.getElementById('langToggle').addEventListener('click', () => {
+      currentLang = currentLang === 'en' ? 'cn' : 'en';
+      applyLang();
+    });
+
+    document.getElementById('severityFilters').addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      currentFilter = btn.getAttribute('data-filter');
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        const active = b === btn;
+        b.className = active
+          ? 'filter-btn rounded-lg bg-sky-500/20 px-3 py-1.5 text-xs font-medium text-sky-300 ring-1 ring-sky-400/40'
+          : 'filter-btn rounded-lg bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-white';
+      });
+      renderFindings();
+    });
+
+    document.getElementById('copyTgBtn').addEventListener('click', () => {
+      const handle = '@aiden_web3qa';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(handle).then(() => {
+          showToast(currentLang === 'en' ? 'Copied @aiden_web3qa' : '已复制 @aiden_web3qa');
+        }).catch(() => {
+          fallbackCopy(handle);
+        });
+      } else {
+        fallbackCopy(handle);
+      }
+    });
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (err) {}
+      document.body.removeChild(ta);
+      showToast(currentLang === 'en' ? 'Copied @aiden_web3qa' : '已复制 @aiden_web3qa');
+    }
+
+    applyLang();
+  </script>
+</body>
+</html>
